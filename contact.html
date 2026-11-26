@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+            rel="stylesheet">
+        <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+        <title>Contact </title>
+        <meta name="description"
+            content="Get in touch with Abdulqodir Olaitan Soladoye, frontend developer, by email, Telegram, Discord or X.">
+    </head>
+
+    <body class="bg-[#f4f3f0] font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
+        <div
+            class="mx-auto max-w-6xl px-4 pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)] sm:px-6">
+            <div id="site-header"></div>
+
+            <section class="grid gap-8 py-6 sm:py-10 lg:grid-cols-2 lg:gap-12">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-orange-600 dark:text-orange-400">Contact
+                    </p>
+                    <h1 class="mt-2 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">Let’s build
+                        something together.</h1>
+                    <p class="mt-4 max-w-md text-stone-600 dark:text-stone-300">Tell me about your project, your
+                        timeline and what you need. Pick whichever way is easiest for you.</p>
+                    <ul id="methods" class="mt-8 grid max-w-md gap-3"></ul>
+                </div>
+
+                <form id="form"
+                    class="space-y-4 rounded-3xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900 sm:p-8"
+                    novalidate>
+                    <div><label for="n" class="text-sm font-bold">Your name</label>
+                        <input id="n" required autocomplete="name"
+                            class="mt-1.5 w-full rounded-xl border border-stone-300 bg-transparent px-4 py-3 outline-none focus:border-orange-500 dark:border-stone-700">
+                    </div>
+                    <div><label for="e" class="text-sm font-bold">Email</label>
+                        <input id="e" type="email" required autocomplete="email"
+                            class="mt-1.5 w-full rounded-xl border border-stone-300 bg-transparent px-4 py-3 outline-none focus:border-orange-500 dark:border-stone-700">
+                    </div>
+                    <div><label for="t" class="text-sm font-bold">What do you need?</label>
+                        <select id="t"
+                            class="mt-1.5 w-full rounded-xl border border-stone-300 bg-transparent px-4 py-3 outline-none focus:border-orange-500 dark:border-stone-700 dark:bg-stone-900">
+                            <option>A new website</option>
+                            <option>Fix or improve an existing site</option>
+                            <option>A web app</option>
+                            <option>Something else</option>
+                        </select>
+                    </div>
+                    <div><label for="m" class="text-sm font-bold">Message</label>
+                        <textarea id="m" rows="5" required
+                            class="mt-1.5 w-full rounded-xl border border-stone-300 bg-transparent px-4 py-3 outline-none focus:border-orange-500 dark:border-stone-700"></textarea>
+                    </div>
+                    <p id="err" class="hidden text-sm font-semibold text-red-500" role="alert">Please fill in your name,
+                        a valid email and a message.</p>
+                    <button
+                        class="w-full rounded-full bg-orange-500 px-6 py-3.5 font-bold text-white transition hover:bg-orange-400 active:scale-95">Send
+                        message</button>
+                    <p id="ok"
+                        class="hidden rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
+                        role="status">Your email app should open with the message ready to send. If it didn’t, write to
+                        me directly at the email address on this page.</p>
+                </form>
+            </section>
+
+            <div id="site-footer"></div>
+        </div>
+        <script src="site.js"></script>
+        <script>
+            mountShell('Contact');
+
+            const METHODS = [
+                ['Email', EMAIL, 'mailto:' + EMAIL],
+                ['Telegram', '@ItzLprince', LINKS.Telegram],
+                ['Discord', DISCORD, null],
+                ['X', '@itz_lprince', LINKS.X],
+                ['GitHub', 'littleprince2006', LINKS.GitHub]
+            ];
+            if (LINKS.LinkedIn) METHODS.push(['LinkedIn', 'Connect with me', LINKS.LinkedIn]);
+
+            $('methods').innerHTML = METHODS.map(([k, v, href], i) => `
+  <li><${href ? 'a href="' + href + '"' : 'button type="button" data-copy="' + v + '"'} class="flex w-full items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-4 text-left transition hover:border-orange-400 dark:border-stone-800 dark:bg-stone-900">
+    <span class="min-w-0"><span class="block text-xs font-semibold text-stone-500 dark:text-stone-400">${k}</span><span class="block truncate font-bold">${v}</span></span>
+    <span class="shrink-0 text-sm font-bold text-orange-500">${href ? 'Open ↗' : 'Copy'}</span></${href ? 'a' : 'button'}></li>`).join('');
+
+            // Discord has no link, so the handle is copied to the clipboard
+            document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+                const label = b.lastElementChild, old = label.textContent;
+                try { await navigator.clipboard.writeText(b.dataset.copy); label.textContent = 'Copied ✓'; }
+                catch (e) { label.textContent = b.dataset.copy; }
+                setTimeout(() => label.textContent = old, 1800);
+            }));
+
+            // No backend needed: the form opens the visitor's email app with everything filled in.
+            // To receive messages directly, swap this for a form service such as Formspree or Netlify Forms.
+            $('form').addEventListener('submit', ev => {
+                ev.preventDefault();
+                const n = $('n').value.trim(), e = $('e').value.trim(), m = $('m').value.trim(), ok = /^\S+@\S+\.\S+$/.test(e);
+                $('err').classList.toggle('hidden', !!(n && ok && m));
+                if (!(n && ok && m)) return;
+                const body = `${m}\n\n— ${n} (${e})\nProject type: ${$('t').value}`;
+                location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Portfolio enquiry from ' + n)}&body=${encodeURIComponent(body)}`;
+                $('ok').classList.remove('hidden');
+            });
+        </script>
+    </body>
+
+</html>
